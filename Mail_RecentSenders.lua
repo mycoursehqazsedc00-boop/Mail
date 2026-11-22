@@ -396,7 +396,7 @@ do
 
 		_G.SLASH_MAILRECENT1 = "/mailrecent"
 		_G.SlashCmdList["MAILRECENT"] = function(msg)
-			local cmd = strlower(msg or "")
+			local cmd = gsub(strlower(msg or ""), "^%s*(.-)%s*$", "%1")
 			local history = EnsureDB()
 			if cmd == "clear" then
 				local n = getn(history)

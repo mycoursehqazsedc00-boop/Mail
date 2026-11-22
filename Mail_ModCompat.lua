@@ -57,7 +57,7 @@ do
 				lastIndex, lastLink, lastTime = i, link, GetTime()
 			end
 		end
-		return orig_Inbox_Open(i, ...)
+		return orig_Inbox_Open(i, unpack(arg))
 	end
 end
 
@@ -98,7 +98,7 @@ do
 		local orig_Inbox_Abort = Mail.Inbox_Abort
 		Mail.Inbox_Abort = function(...)
 			local wasOpening = Mail.Inbox_opening
-			local ret = orig_Inbox_Abort(...)
+			local ret = orig_Inbox_Abort(unpack(arg))
 			NotifyIfInboxDrained(wasOpening)
 			return ret
 		end
@@ -108,7 +108,7 @@ do
 		local orig_Inbox_Abort2 = Mail.Inbox_Abort2
 		Mail.Inbox_Abort2 = function(...)
 			local wasOpening = Mail.Inbox_opening
-			local ret = orig_Inbox_Abort2(...)
+			local ret = orig_Inbox_Abort2(unpack(arg))
 			NotifyIfInboxDrained(wasOpening)
 			return ret
 		end
@@ -118,7 +118,7 @@ do
 		local orig_SendMail_Send = Mail.SendMail_Send
 		Mail.SendMail_Send = function(...)
 			local numMessages = Mail.SendMail_state and Mail.SendMail_state.numMessages
-			local ret = orig_SendMail_Send(...)
+			local ret = orig_SendMail_Send(unpack(arg))
 			-- only notify for an actual multi-item queue finishing, not
 			-- every single ordinary one-item mail (that's already
 			-- immediately visible on screen when it succeeds)
@@ -154,7 +154,7 @@ do
 
 		local orig_SMFU = SendMailFrame_Update
 		SendMailFrame_Update = function(...)
-			local ret = orig_SMFU(...)
+			local ret = orig_SMFU(unpack(arg))
 			for i = 1, 21 do
 				local btn = _G['MailAttachment' .. i]
 				if btn and btn.item then

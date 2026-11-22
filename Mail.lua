@@ -68,7 +68,7 @@ function UI_ERROR_MESSAGE()
 		if arg1 == ERR_INV_FULL then
 			Inbox_Abort()
 		elseif arg1 == ERR_ITEM_MAX_COUNT then
-			Inbox_skip = true
+			Inbox_Skip = true
 		end
 	elseif SendMail_sending and (arg1 == ERR_MAIL_TO_SELF or arg1 == ERR_PLAYER_WRONG_FACTION or arg1 == ERR_MAIL_TARGET_NOT_FOUND or arg1 == ERR_MAIL_REACHED_CAP) then
 		SendMail_sending = false
@@ -103,11 +103,12 @@ do
 end
 
 function hook.GetInboxHeaderInfo(...)
-	local sender, canReply = arg[3], arg[12]
+	local ret = pack(orig.GetInboxHeaderInfo(unpack(arg)))
+	local sender, canReply = ret[3], ret[12]
 	if sender and canReply then
 		addAutoCompleteName(sender)
 	end
-	return orig.GetInboxHeaderInfo(unpack(arg))
+	return unpack(ret)
 end
 
 function ADDON_LOADED()
@@ -248,7 +249,7 @@ do
 		Inbox_opening = true
 		Inbox_UpdateLock()
 		i = 1
-		Inbox_skip = false
+		Inbox_Skip = false
 		update = true
 		f:Show()
 	end
@@ -297,7 +298,7 @@ do
         Inbox_opening = true
         Inbox_UpdateLock()
         i2 = 1
-        Inbox_skip = false
+        Inbox_Skip = false
         update2 = true
         f2:Show()
     end
