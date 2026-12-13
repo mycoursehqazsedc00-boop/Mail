@@ -5,7 +5,7 @@
 ## Client Mods Used
 | Mod | Purpose in this addon | Required? |
 |---|---|---|
-| ClassicAPI | `C_Timer.NewTicker` for steady 2s inbox polling; `GetInboxItemLink` for chat-linking looted items | Optional |
+| ClassicAPI | `C_Timer.NewTicker` for steady 2s inbox polling; `GetInboxItemLink` for chat-linking looted items; `C_PlayerCache.GetPlayerInfoByName` for class-colored Recent Senders | Optional |
 | UnitXP_SP3 | `UnitXP("notify", ...)` taskbar flash and system sound when bulk open/send finishes | Optional |
 | SuperWoW | Fixes negative charge count display on attached charge-based items | Optional |
 

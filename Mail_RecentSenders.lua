@@ -206,6 +206,17 @@ do
 		Trace("Selected sender into To: " .. sender)
 	end
 
+	local function GetSenderColor(sender)
+		if C_PlayerCache and C_PlayerCache.GetPlayerInfoByName and RAID_CLASS_COLORS then
+			local _, englishClass = C_PlayerCache.GetPlayerInfoByName(sender)
+			if englishClass and RAID_CLASS_COLORS[englishClass] then
+				local c = RAID_CLASS_COLORS[englishClass]
+				return c.r, c.g, c.b
+			end
+		end
+		return 1, 1, 1
+	end
+
 	local function RefreshMenu()
 		if not mailMenu then
 			return
@@ -233,6 +244,7 @@ do
 				local entry = history[i]
 				row.senderName = entry.sender
 				row.nameText:SetText(entry.sender)
+				row.nameText:SetTextColor(GetSenderColor(entry.sender))
 				row.tagText:SetText(entry.tag or "")
 				row:Show()
 			else

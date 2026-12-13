@@ -12,9 +12,6 @@ C:\Projects\WoW\Bin\Interface\FrameXML\UI.xsd">
 			<OnClick>
 				Mail.SelectMatch(this:GetID())
 			</OnClick>
-			<OnTabPressed>
-				Mail.NextMatch()
-			</OnTabPressed>
 		</Scripts>
 		<NormalFont inherits="GameFontNormal"/>
 		<HighlightFont inherits="GameFontHighlight"/>
