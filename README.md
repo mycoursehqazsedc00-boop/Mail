@@ -5,9 +5,10 @@
 ## Client Mods Used
 | Mod | Purpose in this addon | Required? |
 |---|---|---|
-| ClassicAPI | `C_Timer.NewTicker` for steady 2s inbox polling; `GetInboxItemLink` for chat-linking looted items; `C_PlayerCache.GetPlayerInfoByName` for class-colored Recent Senders | Optional |
-| UnitXP_SP3 | `UnitXP("notify", ...)` taskbar flash and system sound when bulk open/send finishes | Optional |
+| ClassicAPI | `C_Timer.NewTicker` for steady 2s inbox polling; `GetInboxItemLink` for chat-linking looted items; `C_PlayerCache.GetPlayerInfoByName` for class-colored Recent Senders; `CopyToClipboard` fallback for right-click name copy | Optional |
+| UnitXP_SP3 | `UnitXP("notify", ...)` taskbar flash and `"SystemDefault"` sound when bulk open/send finishes | Optional |
 | SuperWoW | Fixes negative charge count display on attached charge-based items | Optional |
+| CNLocale | `UnitXP("CNLocale", "copy", ...)` for UTF-8/ACP-936 clipboard copy on right-clicking a Recent Senders row | Optional |
 
 *(The Recent Senders history and dropdown picker in `Mail_RecentSenders.lua` are pure Vanilla Lua 5.0 and work with or without any client DLL mods.)*
 

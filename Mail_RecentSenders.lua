@@ -179,6 +179,23 @@ do
 		end
 	end
 
+	local function CopySenderName(sender)
+		if not sender or sender == "" then
+			return false
+		end
+		if UnitXP then
+			local ok, res = pcall(UnitXP, "CNLocale", "copy", sender)
+			if ok and res == "ok" then
+				return true
+			end
+		end
+		if CopyToClipboard then
+			CopyToClipboard(sender, true)
+			return true
+		end
+		return false
+	end
+
 	local function SelectRecentSender(sender)
 		if not sender or sender == "" then
 			return
@@ -340,8 +357,17 @@ do
 			tagText:SetJustifyH("RIGHT")
 			row.tagText = tagText
 
+			row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 			row:SetScript("OnClick", function()
-				if this.senderName then
+				if not this.senderName then
+					return
+				end
+				if arg1 == "RightButton" then
+					if CopySenderName(this.senderName) and DEFAULT_CHAT_FRAME then
+						DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffMail:|r Copied " .. this.senderName .. " to clipboard.")
+					end
+					Trace("Copied sender to clipboard: " .. this.senderName)
+				else
 					SelectRecentSender(this.senderName)
 				end
 			end)

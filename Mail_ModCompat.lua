@@ -74,7 +74,7 @@ do
 	local function Notify()
 		if pcall(UnitXP, 'nop', 'nop') then
 			pcall(UnitXP, 'notify', 'taskbarIcon')
-			pcall(UnitXP, 'notify', 'systemSound')
+			pcall(UnitXP, 'notify', 'systemSound', 'SystemDefault')
 		end
 	end
 
