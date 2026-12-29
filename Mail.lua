@@ -170,8 +170,10 @@ end
 -- documented ClassicAPI function -- docs/API.md, ## Timer section]
 if C_Timer and C_Timer.NewTicker then
 	C_Timer.NewTicker(2, function()
-		if not Inbox_opening then
-			CheckInbox()
+		if not Inbox_opening and MailFrame and MailFrame:IsVisible() then
+			if not C_Mail or (C_Mail.CanCheckInbox and C_Mail.CanCheckInbox() and not (C_Mail.IsCommandPending and C_Mail.IsCommandPending())) then
+				CheckInbox()
+			end
 		end
 	end)
 else
